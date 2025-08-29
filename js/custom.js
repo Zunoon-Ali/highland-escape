@@ -1,3 +1,32 @@
+
+let currentIndex = 0;
+const cards = document.querySelectorAll(".guest-card");
+const prevBtn = document.querySelector(".guest-left-arrow");
+const nextBtn = document.querySelector(".guest-right-arrow");
+
+function updateCards() {
+  cards.forEach(card => card.classList.remove("active"));
+  cards[currentIndex].classList.add("active");
+}
+
+// Next
+nextBtn.addEventListener("click", () => {
+  currentIndex = (currentIndex + 1) % cards.length;
+  updateCards();
+});
+
+// Prev
+prevBtn.addEventListener("click", () => {
+  currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+  updateCards();
+});
+
+// Init -> first card active
+updateCards();
+
+
+
+
 // this js is for aos animation
 
 // function handleAOS() {
@@ -25,7 +54,7 @@
 //     });
 // });
 
-// this js is for aos animation 
+// this js is for aos animation
 
 // this js is for counter
 /*
@@ -67,19 +96,19 @@ document.addEventListener("DOMContentLoaded", () => {
 */
 // this js is for counter
 
-// this js is for loader 
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        const loader = document.getElementById('loader');
-        if (loader) {
-            loader.classList.add('hide');
-        }
-    }, 5000);
+// this js is for loader
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const loader = document.getElementById("loader");
+    if (loader) {
+      loader.classList.add("hide");
+    }
+  }, 5000);
 });
 
-// this js is for loader 
+// this js is for loader
 
-// this js is for smooth scroll 
+// this js is for smooth scroll
 /*
 window.addEventListener('load', () => {
     if (typeof ScrollTrigger !== 'undefined' && typeof ScrollSmoother !== 'undefined') {
@@ -96,218 +125,259 @@ window.addEventListener('load', () => {
     }
 });
 */
-// this js is for smooth scroll 
-
+// this js is for smooth scroll
 
 // sell_slider end
 $(document).ready(function () {
-    $('.sell_slider').slick({
-        dots: false,
-        arrows: false,
-        infinite: false,
-        speed: 300,
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        responsive: [
-            {
-                breakpoint: 1200,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    infinite: true,
-                }
-            },
-            {
-                breakpoint: 992,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1
-                }
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1
-                }
-            }
-        ]
-    });
+  $(".sell_slider").slick({
+    dots: false,
+    arrows: false,
+    infinite: false,
+    speed: 300,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 1200,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          infinite: true,
+        },
+      },
+      {
+        breakpoint: 992,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+    ],
+  });
 
-    // Custom buttons for navigation
-    $('.prev-slide1').click(function () {
-        $('.sell_slider').slick('slickPrev'); // Go to previous slide
-    });
+  // Custom buttons for navigation
+  $(".prev-slide1").click(function () {
+    $(".sell_slider").slick("slickPrev"); // Go to previous slide
+  });
 
-    $('.next-slide1').click(function () {
-        $('.sell_slider').slick('slickNext'); // Go to next slide
-    });
+  $(".next-slide1").click(function () {
+    $(".sell_slider").slick("slickNext"); // Go to next slide
+  });
 });
 
 // sell_slider end
 
-
-
 // Testi slider start
 $(".testi_slider").slick({
-    dots: false,
-    arrows: true,
-    infinite: true,
-    autoPlay: true,
-    speed: 300,
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    responsive: [{
-        breakpoint: 1200,
-        settings: {
-            slidesToShow: 3,
-            slidesToScroll: 1,
-            autoPlay: true,
-            infinite: true,
-            dots: false,
-        },
+  dots: false,
+  arrows: true,
+  infinite: true,
+  autoPlay: true,
+  speed: 300,
+  slidesToShow: 3,
+  slidesToScroll: 1,
+  responsive: [
+    {
+      breakpoint: 1200,
+      settings: {
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        autoPlay: true,
+        infinite: true,
+        dots: false,
+      },
     },
     {
-        breakpoint: 992,
-        settings: {
-            slidesToShow: 2,
-            autoPlay: true,
-            slidesToScroll: 1,
-        },
+      breakpoint: 992,
+      settings: {
+        slidesToShow: 2,
+        autoPlay: true,
+        slidesToScroll: 1,
+      },
     },
     {
-        breakpoint: 768,
-        settings: {
-            slidesToShow: 1,
-            autoPlay: true,
-            slidesToScroll: 1,
-            dots: false,
-        },
+      breakpoint: 768,
+      settings: {
+        slidesToShow: 1,
+        autoPlay: true,
+        slidesToScroll: 1,
+        dots: false,
+      },
     },
-    ],
+  ],
 });
 
 // Testi slider end
 
-
 // product slider  start
-$('.slider-for').slick({
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    arrows: false,
-    fade: true,
-    asNavFor: '.slider-nav'
+$(".slider-for").slick({
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  arrows: false,
+  fade: true,
+  asNavFor: ".slider-nav",
 });
-$('.slider-nav').slick({
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    asNavFor: '.slider-for',
-    dots: true,
-    centerMode: true,
-    centerPadding: '100px',
-    focusOnSelect: true
+$(".slider-nav").slick({
+  slidesToShow: 3,
+  slidesToScroll: 1,
+  asNavFor: ".slider-for",
+  dots: true,
+  centerMode: true,
+  centerPadding: "100px",
+  focusOnSelect: true,
 });
 // product slider  end
 
 // simple slick slider start
 $(".tab_slider").slick({
-    dots: true,
-    infinite: true,
-    speed: 300,
-    autoplay: true,
-    slidesToShow: 3,
-    slidesToScroll: 1
+  dots: true,
+  infinite: true,
+  speed: 300,
+  autoplay: true,
+  slidesToShow: 3,
+  slidesToScroll: 1,
 });
 // simple slick slider end
 
 // wow animation js
 $(function () {
-    new WOW().init();
+  new WOW().init();
 });
 // wow animation js
 
 // Cart Plus minus
-document.addEventListener('DOMContentLoaded', function () {
-    const minusButton = document.getElementById('minus');
-    const plusButton = document.getElementById('plus');
-    const numberDisplay = document.getElementById('number');
+document.addEventListener("DOMContentLoaded", function () {
+  const minusButton = document.getElementById("minus");
+  const plusButton = document.getElementById("plus");
+  const numberDisplay = document.getElementById("number");
 
-    if (minusButton && plusButton && numberDisplay) {
-        minusButton.addEventListener('click', function () {
-            let currentValue = parseInt(numberDisplay.textContent);
-            if (currentValue > 0) {
-                numberDisplay.textContent = currentValue - 1;
-            }
-        });
+  if (minusButton && plusButton && numberDisplay) {
+    minusButton.addEventListener("click", function () {
+      let currentValue = parseInt(numberDisplay.textContent);
+      if (currentValue > 0) {
+        numberDisplay.textContent = currentValue - 1;
+      }
+    });
 
-        plusButton.addEventListener('click', function () {
-            let currentValue = parseInt(numberDisplay.textContent);
-            numberDisplay.textContent = currentValue + 1;
-        });
-    }
+    plusButton.addEventListener("click", function () {
+      let currentValue = parseInt(numberDisplay.textContent);
+      numberDisplay.textContent = currentValue + 1;
+    });
+  }
 });
 // Cart Plus minus
 
-
-// Responsive Menu  
+// Responsive Menu
 $(function () {
-    $('#menu').slicknav();
+  $("#menu").slicknav();
 });
-// Responsive Menu  
+// Responsive Menu
 
-// Header And Footer Layout 
+// Header And Footer Layout
 $(document).ready(function () {
-    // Load header
-    $("#Header").load("layout/header.html", function () {
-        // Initialize responsive menu
-        $('#menu').slicknav({
-            prependTo: ".header",
-            label: ''
-        });
-
-        // Highlight active menu
-        highlightActiveMenu();
+  // Load header
+  $("#Header").load("layout/header.html", function () {
+    // Initialize responsive menu
+    $("#menu").slicknav({
+      prependTo: ".header",
+      label: "",
     });
 
-    // Load footer
-    $("#Footer").load("layout/footer.html");
+    // Highlight active menu
+    highlightActiveMenu();
+  });
+
+  // Load footer
+  $("#Footer").load("layout/footer.html");
 });
 // Header And Footer Layout
 
 // this js is for Active Menu
 function highlightActiveMenu() {
-    // Get current page filename
-    let currentPage = window.location.pathname.split("/").pop().toLowerCase();
+  // Get current page filename
+  let currentPage = window.location.pathname.split("/").pop().toLowerCase();
 
-    if (currentPage === "" || currentPage === "index" || currentPage === "index.html") {
-        currentPage = "index.html";
+  if (
+    currentPage === "" ||
+    currentPage === "index" ||
+    currentPage === "index.html"
+  ) {
+    currentPage = "index.html";
+  }
+
+  // Loop through each nav link
+  $("#menu li a").each(function () {
+    let linkPage = $(this).attr("href").toLowerCase();
+
+    if (linkPage === currentPage) {
+      $(this).addClass("active");
+    } else {
+      $(this).removeClass("active");
     }
-
-    // Loop through each nav link
-    $("#menu li a").each(function () {
-        let linkPage = $(this).attr("href").toLowerCase();
-
-        if (linkPage === currentPage) {
-            $(this).addClass("active");
-        } else {
-            $(this).removeClass("active");
-        }
-    });
+  });
 }
 // this js is for Active Menu
 
-// Password Hide Start 
+// Password Hide Start
 function togglePasswordVisibility(toggleButton) {
-    $(toggleButton).toggleClass("fa-eye fa-eye-slash");
-    var input = $($(toggleButton).attr("toggle"));
-    if (input.attr("type") === "password") {
-        input.attr("type", "text");
-    } else {
-        input.attr("type", "password");
-    }
+  $(toggleButton).toggleClass("fa-eye fa-eye-slash");
+  var input = $($(toggleButton).attr("toggle"));
+  if (input.attr("type") === "password") {
+    input.attr("type", "text");
+  } else {
+    input.attr("type", "password");
+  }
 }
 // Attach event listener
 $(document).on("click", ".toggle-password", function () {
-    togglePasswordVisibility(this);
+  togglePasswordVisibility(this);
 });
 // Password Hide End
+
+$(".retreat_slider").slick({
+  slidesToShow: 4,
+  slidesToScroll: 1,
+  autoplay: true,
+  autoplaySpeed: 2500,
+  arrows: true,
+  dots: false,
+  prevArrow: '<button type="button" class="retreat-prev">&#10094;</button>',
+  nextArrow: '<button type="button" class="retreat-next">&#10095;</button>',
+  responsive: [
+    { breakpoint: 1200, settings: { slidesToShow: 3 } },
+    { breakpoint: 768, settings: { slidesToShow: 2 } },
+    { breakpoint: 576, settings: { slidesToShow: 1 } },
+  ],
+});
+
+
+
+$('.discover_slider').slick({
+  centerMode: true,
+  centerPadding: '0px',
+  slidesToShow: 5,
+  infinite: true,
+  focusOnSelect: true,
+  dots: false,
+  arrows: true,
+
+  responsive: [
+    {
+      breakpoint: 992,
+      settings: { slidesToShow: 3 }
+    },
+    {
+      breakpoint: 576,
+      settings: { slidesToShow: 1 }
+    }
+  ]
+});
+
+
